@@ -6,13 +6,7 @@ A Power BI analysis of two years of sales and returns for a 24-store grocery cha
 
 ## Dashboard
 
-> Open `powerbi/retail_sales_returns.pbix` in Power BI Desktop (Windows). A PDF export is in the repo root. Purple/pink light theme: `powerbi/theme_purple_light.json`.
-
-| Executive summary | Stores & regions |
-|---|---|
-| ![Executive summary](images/01_executive_summary.png) | ![Stores and regions](images/02_stores_regions.png) |
-| **Products & returns** | **Customers** |
-| ![Products and returns](images/03_products_returns.png) | ![Customers](images/04_customers.png) |
+The Power BI file is in [`powerbi/retail_sales_returns.pbix`](powerbi/retail_sales_returns.pbix) (open with Power BI Desktop on Windows). A PDF export of the dashboard is in [`retail_sales_returns.pdf`](retail_sales_returns.pdf).
 
 ## Business question
 
@@ -84,8 +78,7 @@ Full detail in [`docs/DATA_QUALITY_LOG.md`](docs/DATA_QUALITY_LOG.md). The ones 
 │   ├── DATA_QUALITY_LOG.md
 │   ├── analysis_reference.md
 │   └── HUONG_DAN_POWERBI.md   step-by-step build guide (Vietnamese)
-├── retail_sales_returns_dashboard.pdf
-└── images/                    dashboard screenshots (01_executive_summary.png ... 04_customers.png)
+└── retail_sales_returns.pdf
 ```
 
 ## Reproduce
