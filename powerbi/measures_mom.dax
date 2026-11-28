@@ -1,0 +1,81 @@
+// Month-over-month change for each KPI card.
+// Needs the calculated column  dim_date[Month Start]  (see guide).
+// If your measure table is not called _Measures, use Ctrl+H to replace it.
+// Logic = last month in the current filter vs the month before it (same as the HTML preview).
+// For ratio measures (Gross Margin %, Return Rate %) this is the RELATIVE change, not percentage points.
+
+DEFINE
+    MEASURE _Measures[Revenue MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Revenue], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Revenue], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Cost MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Cost], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Cost], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Gross Profit MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Gross Profit], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Gross Profit], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Gross Margin % MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Gross Margin %], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Gross Margin %], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Units Sold MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Units Sold], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Units Sold], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Return Rate % MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Return Rate %], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Return Rate %], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Net Revenue MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Net Revenue], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+    MEASURE _Measures[Active Customers MoM %] =
+        VAR M = MAX ( dim_date[Month Start] )
+        VAR Cur =
+            CALCULATE ( [Active Customers], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = M )
+        VAR Prev =
+            CALCULATE ( [Active Customers], REMOVEFILTERS ( dim_date ), dim_date[Month Start] = EDATE ( M, -1 ) )
+        RETURN
+            DIVIDE ( Cur - Prev, Prev )
+
+EVALUATE
+ROW ( "Revenue MoM %", [Revenue MoM %], "Cost MoM %", [Cost MoM %] )

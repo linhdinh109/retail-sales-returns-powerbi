@@ -1,0 +1,178 @@
+// =====================================================================================
+// Retail Sales & Returns - DAX measures
+// =====================================================================================
+// HOW TO USE
+//   1. Home > Enter data > leave it empty, name the table  _Measures  > Load.
+//   2. Select the _Measures table > Home > New measure.
+//   3. Paste ONE measure at a time (the lines between the "-----" markers), press Enter.
+//   4. Set the format (Measure tools ribbon): currency for $ measures, % for ratios.
+//   5. Check each result against docs/analysis_reference.md (expected values are in the comments).
+//
+// MODEL ASSUMED (table / column names must match exactly):
+//   dim_date[date]  1 -> *  fact_sales[transaction_date]
+//   dim_date[date]  1 -> *  fact_returns[return_date]
+//   dim_product[product_id] 1 -> * fact_sales[product_id], fact_returns[product_id]
+//   dim_store[store_id]     1 -> * fact_sales[store_id],   fact_returns[store_id]
+//   dim_customer[customer_id] 1 -> * fact_sales[customer_id]      (returns have NO customer_id)
+// =====================================================================================
+
+
+// ===================== 1. SALES ======================================================
+
+-- Revenue ------------------------------------------------------------------------------
+Revenue =
+SUM ( fact_sales[revenue] )
+// expected, no filters: 1,764,546.44
+
+-- Cost ---------------------------------------------------------------------------------
+Cost =
+SUM ( fact_sales[cost] )
+// expected: 711,727.66
+
+-- Gross Profit -------------------------------------------------------------------------
+Gross Profit =
+[Revenue] - [Cost]
+// expected: 1,052,818.78
+
+-- Gross Margin % -----------------------------------------------------------------------
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Revenue] )
+// expected: 59.67 %
+
+-- Units Sold ---------------------------------------------------------------------------
+Units Sold =
+SUM ( fact_sales[quantity] )
+// expected: 833,489
+
+-- Sales Lines --------------------------------------------------------------------------
+Sales Lines =
+COUNTROWS ( fact_sales )
+// expected: 269,720
+
+-- Active Customers ---------------------------------------------------------------------
+Active Customers =
+DISTINCTCOUNT ( fact_sales[customer_id] )
+// expected: 8,842
+
+-- Revenue per Customer -----------------------------------------------------------------
+Revenue per Customer =
+DIVIDE ( [Revenue], [Active Customers] )
+// expected: about 199.57
+
+
+// ===================== 2. RETURNS ====================================================
+
+-- Units Returned -----------------------------------------------------------------------
+Units Returned =
+SUM ( fact_returns[quantity] )
+// expected: 8,289
+
+-- Return Value -------------------------------------------------------------------------
+// Assumption: a returned unit is refunded at its retail price.
+Return Value =
+SUM ( fact_returns[return_value] )
+// expected: 17,432.40
+
+-- Return Rate % (units) ----------------------------------------------------------------
+Return Rate % =
+DIVIDE ( [Units Returned], [Units Sold] )
+// expected: 0.99 %
+
+-- Return Rate % (reporting stores) -----------------------------------------------------
+// Stores 2, 5, 14, 22 have sales but ZERO return records (see docs/DATA_QUALITY_LOG.md).
+// This version removes their sales from the denominator so the rate is not understated.
+Return Rate % (reporting stores) =
+DIVIDE (
+    [Units Returned],
+    CALCULATE ( [Units Sold], dim_store[has_return_data] = "Yes" )
+)
+// expected: 1.01 %
+
+-- Net Revenue --------------------------------------------------------------------------
+Net Revenue =
+[Revenue] - [Return Value]
+// expected: 1,747,114.04
+
+
+// ===================== 3. TIME INTELLIGENCE ==========================================
+// Needs dim_date to be MARKED AS DATE TABLE (Table tools > Mark as date table > date).
+
+-- Revenue PY ---------------------------------------------------------------------------
+Revenue PY =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+-- Revenue YoY % (all stores)  <-- NOT like-for-like, shown on purpose ------------------
+// With Year = 1998 this shows about +112 %. That is NOT growth: 1997 only has data for
+// 13 stores, 1998 has 24. Use the LFL measures below for real growth.
+Revenue YoY % (all stores) =
+IF (
+    HASONEVALUE ( dim_date[year] ),
+    DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+)
+
+-- LFL Revenue (like-for-like stores) ---------------------------------------------------
+LFL Revenue =
+CALCULATE ( [Revenue], dim_store[data_cohort] = "Has 1997 + 1998 data" )
+// expected: 1997 = 565,238.13 | 1998 = 612,718.31  (13 stores)
+
+-- LFL Revenue PY -----------------------------------------------------------------------
+LFL Revenue PY =
+CALCULATE ( [LFL Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+-- LFL Revenue YoY % --------------------------------------------------------------------
+LFL Revenue YoY % =
+IF (
+    HASONEVALUE ( dim_date[year] ),
+    DIVIDE ( [LFL Revenue] - [LFL Revenue PY], [LFL Revenue PY] )
+)
+// expected with Year = 1998: +8.40 %
+
+
+// ===================== 4. STORE PRODUCTIVITY =========================================
+
+-- Selling Sqft (stores that actually sold) ---------------------------------------------
+Selling Sqft =
+SUMX (
+    FILTER ( VALUES ( dim_store[store_id] ), [Revenue] > 0 ),
+    CALCULATE ( MAX ( dim_store[total_sqft] ) )
+)
+
+-- Revenue per Sqft ---------------------------------------------------------------------
+// Use with a single Year selected, otherwise 2 years of revenue sit on 1 year of space.
+Revenue per Sqft =
+DIVIDE ( [Revenue], [Selling Sqft] )
+// expected Year = 1998, by store type: Deluxe 2.84 | Gourmet 2.26 | Supermarket 2.13 |
+//                                      Mid-Size 0.68 | Small Grocery 0.18
+
+-- Store Rank (Revenue) -----------------------------------------------------------------
+Store Rank (Revenue) =
+RANKX ( ALLSELECTED ( dim_store[store_name] ), [Revenue], , DESC, DENSE )
+
+
+// ===================== 5. CUSTOMERS ==================================================
+// Returns carry no customer_id, so DO NOT put return measures next to customer fields.
+
+-- Total Customers ----------------------------------------------------------------------
+Total Customers =
+COUNTROWS ( dim_customer )
+// expected: 10,281
+
+-- Inactive Customers (no purchase in the selected period) ------------------------------
+Inactive Customers =
+[Total Customers] - [Active Customers]
+// expected, no filters: 1,439
+
+-- Inactive % ---------------------------------------------------------------------------
+Inactive % =
+DIVIDE ( [Inactive Customers], [Total Customers] )
+// expected: 14.0 %
+
+-- Top 20% Customers Revenue Share ------------------------------------------------------
+Top 20% Customers Revenue Share =
+VAR Cust =
+    ADDCOLUMNS ( VALUES ( fact_sales[customer_id] ), "@Rev", [Revenue] )
+VAR TopCust =
+    TOPN ( INT ( COUNTROWS ( Cust ) * 0.2 ), Cust, [@Rev], DESC )
+RETURN
+    DIVIDE ( SUMX ( TopCust, [@Rev] ), SUMX ( Cust, [@Rev] ) )
+// expected, no filters: about 58 %

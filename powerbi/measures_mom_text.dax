@@ -1,0 +1,72 @@
+// Text version of each MoM measure: '▲ 5.6% vs last month'.
+// Use it in the card's Reference label (Add label) and turn the label Title Off.
+// Colour rules can still be based on the numeric '... MoM %' measure.
+// Paste in a NEW query tab -> Run -> Update model with changes.
+
+DEFINE
+    MEASURE '_Measures (2)'[Revenue MoM Text] =
+        VAR _Mom = [Revenue MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Cost MoM Text] =
+        VAR _Mom = [Cost MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Gross Profit MoM Text] =
+        VAR _Mom = [Gross Profit MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Gross Margin % MoM Text] =
+        VAR _Mom = [Gross Margin % MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Units Sold MoM Text] =
+        VAR _Mom = [Units Sold MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Return Rate % MoM Text] =
+        VAR _Mom = [Return Rate % MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Net Revenue MoM Text] =
+        VAR _Mom = [Net Revenue MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+    MEASURE '_Measures (2)'[Active Customers MoM Text] =
+        VAR _Mom = [Active Customers MoM %]
+        RETURN
+            IF (
+                ISBLANK ( _Mom ), "",
+                IF ( _Mom >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _Mom ), "0.0%", "en-US" ) & " vs last month"
+            )
+
+EVALUATE
+ROW ( "Revenue MoM Text", [Revenue MoM Text] )

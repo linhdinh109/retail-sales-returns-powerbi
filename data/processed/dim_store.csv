@@ -1,0 +1,25 @@
+store_id,store_name,store_type,store_city,store_state,store_country,sales_region,sales_district,total_sqft,grocery_sqft,grocery_sqft_pct,first_opened_date,last_remodel_date,data_cohort,has_return_data
+1,Store 1,Supermarket,Acapulco,Guerrero,Mexico,Mexico West,Acapulco,23593,17475,0.7407,1982-01-09,1990-12-05,1998 data only,Yes
+2,Store 2,Small Grocery,Bellingham,WA,USA,North West,Bellingham,28206,22271,0.7896,1970-04-02,1973-06-04,Has 1997 + 1998 data,No
+3,Store 3,Supermarket,Bremerton,WA,USA,North West,Bremerton,39696,24390,0.6144,1959-06-14,1967-11-19,Has 1997 + 1998 data,Yes
+4,Store 4,Gourmet Supermarket,Camacho,Zacatecas,Mexico,Mexico Central,Camacho,23759,16844,0.709,1994-09-27,1995-12-01,1998 data only,Yes
+5,Store 5,Small Grocery,Guadalajara,Jalisco,Mexico,Mexico West,Guadalajara,24597,15012,0.6103,1978-09-18,1991-06-29,1998 data only,No
+6,Store 6,Gourmet Supermarket,Beverly Hills,CA,USA,South West,Los Angeles,23688,15337,0.6475,1981-01-03,1991-03-13,Has 1997 + 1998 data,Yes
+7,Store 7,Supermarket,Los Angeles,CA,USA,South West,Los Angeles,23598,14210,0.6022,1971-05-21,1981-10-20,Has 1997 + 1998 data,Yes
+8,Store 8,Deluxe Supermarket,Merida,Yucatan,Mexico,Mexico South,Merida,30797,20141,0.654,1958-09-23,1967-11-18,1998 data only,Yes
+9,Store 9,Mid-Size Grocery,Mexico City,DF,Mexico,Mexico Central,Mexico City,36509,22450,0.6149,1955-03-18,1959-06-07,1998 data only,Yes
+10,Store 10,Supermarket,Orizaba,Veracruz,Mexico,Mexico Central,Orizaba,34791,26354,0.7575,1979-04-13,1982-01-30,1998 data only,Yes
+11,Store 11,Supermarket,Portland,OR,USA,North West,Portland,20319,16232,0.7989,1976-09-17,1982-05-15,Has 1997 + 1998 data,Yes
+12,Store 12,Deluxe Supermarket,Hidalgo,Zacatecas,Mexico,Mexico Central,Hidalgo,30584,21938,0.7173,1968-03-25,1993-12-18,1998 data only,Yes
+13,Store 13,Deluxe Supermarket,Salem,OR,USA,North West,Salem,27694,18670,0.6742,1957-04-13,1997-11-10,Has 1997 + 1998 data,Yes
+14,Store 14,Small Grocery,San Francisco,CA,USA,Central West,San Francisco,22478,15321,0.6816,1957-11-24,1958-01-07,Has 1997 + 1998 data,No
+15,Store 15,Supermarket,Seattle,WA,USA,North West,Seattle,21215,13305,0.6272,1969-07-24,1973-10-19,Has 1997 + 1998 data,Yes
+16,Store 16,Supermarket,Spokane,WA,USA,North West,Spokane,30268,22063,0.7289,1974-08-23,1977-07-13,Has 1997 + 1998 data,Yes
+17,Store 17,Deluxe Supermarket,Tacoma,WA,USA,North West,Tacoma,33858,22123,0.6534,1970-05-30,1976-06-23,Has 1997 + 1998 data,Yes
+18,Store 18,Mid-Size Grocery,Hidalgo,Zacatecas,Mexico,Mexico Central,Hidalgo,38382,30351,0.7908,1969-06-28,1975-08-30,1998 data only,Yes
+19,Store 19,Deluxe Supermarket,Vancouver,BC,Canada,Canada West,Vancouver,23112,16418,0.7104,1977-03-27,1990-10-25,1998 data only,Yes
+20,Store 20,Mid-Size Grocery,Victoria,BC,Canada,Canada West,Victoria,34452,27463,0.7971,1980-02-06,1987-04-09,1998 data only,Yes
+21,Store 21,Deluxe Supermarket,San Andres,DF,Mexico,Mexico Central,Mexico City,32717,25453,0.778,1986-02-07,1990-04-16,1998 data only,Yes
+22,Store 22,Small Grocery,Walla Walla,WA,USA,North West,Walla Walla,35918,24837,0.6915,1951-01-24,1969-10-17,Has 1997 + 1998 data,No
+23,Store 23,Mid-Size Grocery,Yakima,WA,USA,North West,Yakima,29182,19283,0.6608,1977-07-16,1987-07-24,Has 1997 + 1998 data,Yes
+24,Store 24,Supermarket,San Diego,CA,USA,South West,San Diego,27372,18293,0.6683,1979-05-22,1986-04-20,Has 1997 + 1998 data,Yes
